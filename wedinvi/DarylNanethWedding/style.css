@@ -1,0 +1,752 @@
+
+/* =================================
+   GLOBAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --sage: #84947a;
+    --sage-dark: #586b50;
+    --olive: #66745b;
+    --beige: #e8dfd0;
+    --cream: #faf8f2;
+    --white: #ffffff;
+    --brown: #786b59;
+    --text: #4d5548;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+section {
+    width: 100%;
+}
+
+.section-padding {
+    padding: 75px 22px;
+    text-align: center;
+}
+
+.eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--sage-dark);
+    line-height: 1.8;
+}
+
+h2 {
+    font-size: clamp(30px, 8vw, 43px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 18px 0;
+}
+
+p {
+    line-height: 1.8;
+}
+
+
+/* =================================
+   COVER
+================================= */
+
+.cover {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    background:
+        radial-gradient(
+            circle at top right,
+            #e5e8dc,
+            transparent 45%
+        ),
+        var(--cream);
+    position: relative;
+}
+
+.cover-decoration {
+    font-size: 55px;
+    color: var(--sage);
+    margin-bottom: 30px;
+}
+
+.cover-names {
+    font-size: clamp(48px, 12vw, 75px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 22px 0;
+    color: var(--sage-dark);
+}
+
+.cover-names span,
+.hero-content h1 span,
+footer h2 span {
+    color: var(--sage);
+    font-style: italic;
+}
+
+.cover-divider {
+    width: 150px;
+    border-top: 1px solid #b6bda9;
+    margin: 15px 0;
+    color: var(--sage);
+    font-size: 18px;
+}
+
+.cover-message {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+.cover-date {
+    margin-top: 18px;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.open-button {
+    margin-top: 38px;
+    background: var(--olive);
+    color: white;
+    border: none;
+    padding: 17px 30px;
+    letter-spacing: 2px;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.open-button:hover {
+    background: var(--sage-dark);
+    transform: translateY(-3px);
+}
+
+.open-button span {
+    margin-left: 10px;
+}
+
+.cover-footer {
+    position: absolute;
+    bottom: 25px;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--brown);
+}
+
+
+/* =================================
+   MAIN HERO
+================================= */
+
+.hero {
+    height: 90svh;
+    min-height: 580px;
+    max-height: 850px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(35, 43, 33, .48);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
+
+.hero-content .eyebrow {
+    color: #f0eee4;
+}
+
+.hero-content h1 {
+    font-size: clamp(60px, 13vw, 100px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 30px 0;
+}
+
+.hero-content h1 span {
+    color: #dce5d1;
+    font-style: italic;
+}
+
+.hero-divider {
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.hero-content > p:last-child {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.hero-bottom {
+    position: absolute;
+    z-index: 2;
+    bottom: 25px;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+
+/* =================================
+   MUSIC BUTTON
+================================= */
+
+.music-button {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--olive);
+    color: white;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    padding: 12px 17px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.15);
+    transition: .3s;
+}
+
+.music-button:hover {
+    background: var(--sage-dark);
+}
+
+.music-button:active {
+    transform: scale(.95);
+}
+
+#musicIcon {
+    font-size: 17px;
+}
+
+
+/* =================================
+   INTRO
+================================= */
+
+.intro {
+    background: var(--cream);
+}
+
+.intro h2 {
+    max-width: 420px;
+    margin: 20px auto;
+}
+
+.intro-text {
+    max-width: 450px;
+    margin: 25px auto;
+    color: #77776b;
+    font-size: 14px;
+}
+
+.floral-divider {
+    color: var(--sage);
+    margin: 35px 0 0;
+    font-size: 22px;
+}
+
+
+/* =================================
+   COUNTDOWN
+================================= */
+
+.countdown-section {
+    background: #e9ede3;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    max-width: 430px;
+    margin: 35px auto 0;
+}
+
+.time-box {
+    background: rgba(255,255,255,.75);
+    padding: 20px 5px;
+    border-radius: 3px;
+}
+
+.time-box span {
+    display: block;
+    font-size: clamp(24px, 7vw, 36px);
+    color: var(--sage-dark);
+}
+
+.time-box small {
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--brown);
+}
+
+
+/* =================================
+   STORY
+================================= */
+
+.story {
+    padding: 75px 22px;
+    text-align: center;
+    background: var(--cream);
+}
+
+.story-image {
+    max-width: 430px;
+    height: 420px;
+    margin: 0 auto 45px;
+    overflow: hidden;
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.story-content {
+    max-width: 440px;
+    margin: auto;
+}
+
+.story-content p:not(.eyebrow) {
+    font-size: 14px;
+    color: #77776b;
+    margin-top: 20px;
+}
+
+
+/* =================================
+   WEDDING DETAILS
+================================= */
+
+.details {
+    background: #e9ede3;
+}
+
+.details-card {
+    max-width: 430px;
+    margin: 30px auto;
+    background: rgba(255,255,255,.8);
+    padding: 35px 20px;
+}
+
+.detail-icon {
+    font-size: 30px;
+    color: var(--sage);
+}
+
+.details-card h3 {
+    font-size: 25px;
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.detail-time {
+    font-size: 25px;
+    color: var(--sage-dark);
+    margin: 15px 0;
+}
+
+.detail-address {
+    font-size: 12px;
+    color: #888;
+    margin: 8px 0 20px;
+}
+
+.detail-link {
+    display: inline-block;
+    color: var(--sage-dark);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--sage);
+    padding-bottom: 5px;
+}
+
+
+/* =================================
+   DRESS CODE
+================================= */
+
+.dress-code {
+    background: var(--cream);
+}
+
+.dress-code > p:not(.eyebrow) {
+    max-width: 400px;
+    margin: 15px auto;
+    font-size: 14px;
+    color: #77776b;
+}
+
+.color-palette {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 35px auto 20px;
+    flex-wrap: wrap;
+}
+
+.color-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+
+.sage {
+    background: #a2ad91;
+}
+
+.olive {
+    background: #66745b;
+}
+
+.beige {
+    background: #d8c8ad;
+}
+
+.cream {
+    background: #f0e9d9;
+}
+
+.brown {
+    background: #88735d;
+}
+
+.palette-label {
+    font-family: Arial, sans-serif;
+    font-size: 8px !important;
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   GALLERY
+================================= */
+
+.gallery {
+    background: #e9ede3;
+}
+
+.section-description {
+    max-width: 400px;
+    margin: 15px auto 30px;
+    color: #77776b;
+    font-size: 13px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.gallery-photo {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform .3s, opacity .3s;
+}
+
+.gallery-photo:hover {
+    transform: scale(1.02);
+    opacity: .9;
+}
+
+.gallery-note {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--sage-dark);
+}
+
+
+/* =================================
+   LIGHTBOX
+================================= */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0,0,0,.93);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 40px;
+}
+
+
+/* =================================
+   RSVP
+================================= */
+
+.rsvp {
+    background: var(--cream);
+}
+
+.rsvp form {
+    max-width: 430px;
+    margin: 35px auto 0;
+    text-align: left;
+}
+
+.rsvp label {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    margin: 20px 0 9px;
+    color: var(--sage-dark);
+}
+
+.rsvp input,
+.rsvp select,
+.rsvp textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d9ded2;
+    background: white;
+    color: var(--text);
+    outline: none;
+    border-radius: 2px;
+    font-size: 13px;
+}
+
+.rsvp input:focus,
+.rsvp select:focus,
+.rsvp textarea:focus {
+    border-color: var(--sage);
+}
+
+.rsvp textarea {
+    resize: vertical;
+}
+
+.rsvp-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 17px;
+    background: var(--olive);
+    color: white;
+    border: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#rsvpMessage {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--sage-dark);
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    padding: 65px 20px 35px;
+    background: #66745b;
+    color: white;
+    text-align: center;
+}
+
+footer .floral-divider {
+    margin: 0 0 30px;
+    color: #dce5d1;
+}
+
+footer .eyebrow {
+    color: #e0e6d8;
+}
+
+footer h2 {
+    font-size: 43px;
+    margin: 15px 0;
+}
+
+footer h2 span {
+    color: #dce5d1;
+}
+
+footer p:not(.eyebrow) {
+    font-size: 13px;
+    color: #e5e8df;
+}
+
+.footer-date {
+    margin-top: 20px;
+    letter-spacing: 3px;
+}
+
+footer small {
+    display: block;
+    margin-top: 45px;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #e5e8df;
+}
+
+
+/* =================================
+   DESKTOP RESPONSIVE
+================================= */
+
+@media (min-width: 768px) {
+
+    .section-padding {
+        padding: 100px 30px;
+    }
+
+    .story {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 70px;
+        padding: 110px 40px;
+    }
+
+    .story-image {
+        width: 40%;
+        height: 500px;
+        margin: 0;
+    }
+
+    .story-content {
+        width: 40%;
+        text-align: left;
+    }
+
+    .story-content .floral-divider {
+        text-align: left;
+    }
+
+    .gallery-grid {
+        max-width: 750px;
+        gap: 20px;
+    }
+
+    .gallery-photo {
+        height: 350px;
+    }
+
+}
+
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 380px) {
+
+    .cover-names {
+        font-size: 45px;
+    }
+
+    .countdown {
+        gap: 5px;
+    }
+
+    .time-box {
+        padding: 15px 3px;
+    }
+
+    .gallery-photo {
+        height: 170px;
+    }
+
+    .music-button {
+        padding: 10px 13px;
+        font-size: 10px;
+    }
+
+}
