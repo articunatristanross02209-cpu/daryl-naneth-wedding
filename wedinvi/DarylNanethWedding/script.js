@@ -1,258 +1,162 @@
+document.documentElement.classList.add("js");
 
 document.addEventListener("DOMContentLoaded", () => {
-
-    // =================================
-    // ELEMENTS
-    // =================================
-
-    const cover = document.getElementById("cover");
-    const mainContent = document.getElementById("mainContent");
-
-    const openButton = document.getElementById("openButton");
-
-    const music = document.getElementById("weddingMusic");
-    const musicButton = document.getElementById("musicButton");
-    const musicIcon = document.getElementById("musicIcon");
-    const musicText = document.getElementById("musicText");
-
-
-    // =================================
-    // OPEN INVITATION
-    // =================================
-
-    openButton.addEventListener("click", async () => {
-
-        cover.style.display = "none";
-        mainContent.hidden = false;
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-        // Start music after user interaction
-        try {
-            await music.play();
-        } catch (error) {
-            console.log("Music playback unavailable:", error);
-        }
-
-        updateMusicUI();
-
-    });
-
-
-    // =================================
-    // MUSIC CONTROL
-    // =================================
-
-    function updateMusicUI() {
-
-        const isPlaying = !music.paused;
-
-        musicIcon.textContent = isPlaying ? "♫" : "♪";
-
-        musicText.textContent = isPlaying
-            ? "Music On"
-            : "Music Off";
-
-    }
-
-    musicButton.addEventListener("click", async () => {
-
-        if (music.paused) {
-
-            try {
-                await music.play();
-            } catch (error) {
-                console.error("Music error:", error);
-            }
-
-        } else {
-
-            music.pause();
-
-        }
-
-        updateMusicUI();
-
-    });
-
-    music.addEventListener("play", updateMusicUI);
-    music.addEventListener("pause", updateMusicUI);
-
-
-    // =================================
-    // WEDDING COUNTDOWN
-    // =================================
-
-    // SAMPLE DATE: December 12, 2026
-    // Philippine Time: 2:00 PM
-
-    const weddingDate = new Date(
-        "2026-12-12T14:00:00+08:00"
-    ).getTime();
-
-    function updateCountdown() {
-
-        const distance = weddingDate - Date.now();
-
-        if (distance <= 0) {
-
-            document.querySelector(".countdown").innerHTML =
-                "<h3>Today is our special day! ♡</h3>";
-
-            return;
-
-        }
-
-        const days = Math.floor(
-            distance / (1000 * 60 * 60 * 24)
-        );
-
-        const hours = Math.floor(
-            (distance / (1000 * 60 * 60)) % 24
-        );
-
-        const minutes = Math.floor(
-            (distance / (1000 * 60)) % 60
-        );
-
-        const seconds = Math.floor(
-            (distance / 1000) % 60
-        );
-
-        document.getElementById("days").textContent = days;
-        document.getElementById("hours").textContent = hours;
-        document.getElementById("minutes").textContent = minutes;
-        document.getElementById("seconds").textContent = seconds;
-
-    }
-
-    updateCountdown();
-
-    setInterval(updateCountdown, 1000);
-
-
-    // =================================
-    // PHOTO GALLERY
-    // =================================
-
-    const galleryPhotos = document.querySelectorAll(".gallery-photo");
-
-    const lightbox = document.getElementById("lightbox");
-
-    const lightboxImage = document.getElementById("lightboxImage");
-
-    const closeLightboxButton =
-        document.getElementById("closeLightbox");
-
-    galleryPhotos.forEach(photo => {
-
-        photo.addEventListener("click", () => {
-
-            lightboxImage.src = photo.src;
-            lightboxImage.alt = photo.alt;
-
-            lightbox.style.display = "flex";
-
-            document.body.style.overflow = "hidden";
-
-        });
-
-    });
-
-
-    // =================================
-    // CLOSE LIGHTBOX
-    // =================================
-
-    function closeLightbox() {
-
-        lightbox.style.display = "none";
-
-        lightboxImage.src = "";
-
-        document.body.style.overflow = "";
-
-    }
-
-    closeLightboxButton.addEventListener(
-        "click",
-        closeLightbox
+  const cover = document.getElementById("cover");
+  const mainContent = document.getElementById("mainContent");
+  const openButton = document.getElementById("openButton");
+  const music = document.getElementById("weddingMusic");
+  const musicButton = document.getElementById("musicButton");
+  const musicIcon = document.getElementById("musicIcon");
+  const musicText = document.getElementById("musicText");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const closeLightboxButton = document.getElementById("closeLightbox");
+  const galleryPhotos = [...document.querySelectorAll(".gallery-photo")];
+
+  let invitationOpened = false;
+  let lastFocusedElement = null;
+
+  // Keep the music control honest even when playback is blocked by the browser.
+  function updateMusicUI() {
+    const playing = !music.paused;
+    musicIcon.textContent = playing ? "♫" : "♪";
+    musicText.textContent = playing ? "Music On" : "Music Off";
+    musicButton.setAttribute("aria-pressed", String(playing));
+    musicButton.setAttribute(
+      "aria-label",
+      playing ? "Turn background music off" : "Turn background music on",
     );
+  }
 
-    lightbox.addEventListener("click", event => {
-
-        if (event.target === lightbox) {
-            closeLightbox();
-        }
-
-    });
-
-    document.addEventListener("keydown", event => {
-
-        if (event.key === "Escape") {
-            closeLightbox();
-        }
-
-    });
-
-
-    // =================================
-    // RSVP DEMO
-    // =================================
-
-    const rsvpForm = document.getElementById("rsvpForm");
-
-    rsvpForm.addEventListener("submit", event => {
-
-        event.preventDefault();
-
-        const guestName = document
-            .getElementById("guestName")
-            .value.trim();
-
-        const attendance = document
-            .getElementById("attendance")
-            .value;
-
-        const guestMessage = document
-            .getElementById("guestMessage")
-            .value.trim();
-
-        const rsvpMessage = document
-            .getElementById("rsvpMessage");
-
-        if (!guestName || !attendance) {
-
-            rsvpMessage.textContent =
-                "Please complete the required fields.";
-
-            return;
-
-        }
-
-        rsvpMessage.textContent =
-            `Thank you, ${guestName}! Your response has been recorded in this demo. ♡`;
-
-        console.log("RSVP DEMO:", {
-            name: guestName,
-            attendance: attendance,
-            message: guestMessage
-        });
-
-        rsvpForm.reset();
-
-    });
-
-
-    // =================================
-    // INITIALIZE
-    // =================================
-
+  async function playMusic() {
+    try {
+      await music.play();
+    } catch (error) {
+      // Mobile browsers may block playback if permission or media is unavailable.
+      console.info("Background music could not start:", error);
+    }
     updateMusicUI();
+  }
 
-    console.log("Daryl & Naneth Wedding Website Ready!");
+  openButton.addEventListener("click", async () => {
+    if (invitationOpened) return;
+    invitationOpened = true;
+    openButton.disabled = true;
+    openButton.setAttribute("aria-busy", "true");
 
+    mainContent.hidden = false;
+    mainContent.classList.add("is-entering");
+    window.scrollTo({ top: 0, behavior: "instant" });
+
+    // Keep the cover in place during the fade, then remove it from the page.
+    cover.classList.add("is-leaving");
+    window.setTimeout(() => {
+      cover.hidden = true;
+      cover.classList.remove("is-leaving");
+    }, 650);
+
+    await playMusic();
+    openButton.removeAttribute("aria-busy");
+  });
+
+  musicButton.addEventListener("click", async () => {
+    if (music.paused) await playMusic();
+    else {
+      music.pause();
+      updateMusicUI();
+    }
+  });
+  music.addEventListener("play", updateMusicUI);
+  music.addEventListener("pause", updateMusicUI);
+  music.addEventListener("ended", updateMusicUI);
+
+  // Countdown uses Philippine local time (UTC+8).
+  const weddingDate = new Date("2026-12-22T08:00:00+08:00").getTime();
+  const countdown = document.querySelector(".countdown");
+  const countdownIds = ["days", "hours", "minutes", "seconds"];
+
+  function updateCountdown() {
+    const remaining = weddingDate - Date.now();
+    if (remaining <= 0) {
+      if (countdown) {
+        countdown.innerHTML =
+          '<p class="countdown-message">Today is our special day! ♡</p>';
+      }
+      return;
+    }
+    const values = [
+      Math.floor(remaining / 86400000),
+      Math.floor((remaining / 3600000) % 24),
+      Math.floor((remaining / 60000) % 60),
+      Math.floor((remaining / 1000) % 60),
+    ];
+    countdownIds.forEach((id, index) => {
+      const target = document.getElementById(id);
+      if (target) target.textContent = String(values[index]).padStart(2, "0");
+    });
+  }
+  updateCountdown();
+  window.setInterval(updateCountdown, 1000);
+
+  // Accessible gallery preview: tap/click or press Enter/Space.
+  function openLightbox(photo) {
+    if (!photo || !photo.src) return;
+    lastFocusedElement = document.activeElement;
+    lightboxImage.src = photo.currentSrc || photo.src;
+    lightboxImage.alt = photo.alt || "Wedding photo";
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeLightboxButton.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox.classList.contains("is-open")) return;
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxImage.removeAttribute("src");
+    document.body.style.overflow = "";
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+      lastFocusedElement.focus();
+    }
+  }
+
+  galleryPhotos.forEach((photo) => {
+    photo.addEventListener("click", () => openLightbox(photo));
+    photo.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(photo);
+      }
+    });
+  });
+  closeLightboxButton.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeLightbox();
+  });
+
+  // Reveal sections when they enter the viewport; fallback stays visible.
+  const revealItems = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -5% 0px" },
+    );
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  }
+
+  updateMusicUI();
+  console.info("Daryl & Naneth wedding invitation initialized.");
 });
